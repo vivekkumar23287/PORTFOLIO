@@ -5,7 +5,7 @@ import { motion, useInView } from "framer-motion";
 
 interface SectionHeadingProps {
   label: string;
-  title: string;
+  title?: string;
   description?: string;
   align?: "left" | "center";
   className?: string;
@@ -38,15 +38,17 @@ export function SectionHeading({
       >
         {label}
       </motion.span>
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.6, delay: 0.1 }}
-        className="text-xl md:text-2xl font-bold tracking-tight"
-        style={{ color: "var(--text-primary)", marginBottom: "28px" }}
-      >
-        {title}
-      </motion.h2>
+      {title && (
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-xl md:text-2xl font-bold tracking-tight"
+          style={{ color: "var(--text-primary)", marginBottom: "28px" }}
+        >
+          {title}
+        </motion.h2>
+      )}
       {description && (
         <motion.p
           initial={{ opacity: 0, y: 15 }}

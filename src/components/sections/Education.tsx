@@ -26,28 +26,6 @@ const education: EducationItem[] = [
       "Focusing on advanced algorithms, machine learning, and core computer science principles.",
     ],
   },
-  {
-    degree: "Class (XII th) - CBSE Board",
-    institution: "NETAJI SUBHAS PUBLIC SCHOOL",
-    location: "JAMSHEDPUR, INDIA",
-    period: "2021 - 2022",
-    grade: "Score: 52.80%",
-    highlights: [
-      "Higher secondary education focused on core science subjects.",
-      "Developed foundational knowledge in mathematics and science.",
-    ],
-  },
-  {
-    degree: "Class (X th) - CBSE Board",
-    institution: "NETAJI SUBHAS PUBLIC SCHOOL",
-    location: "JAMSHEDPUR, INDIA",
-    period: "2019 - 2020",
-    grade: "Score: 61.20%",
-    highlights: [
-      "Completed secondary education under CBSE curriculum.",
-      "Participated actively in school events and extracurriculars.",
-    ],
-  },
 ];
 
 export default function Education() {
@@ -64,7 +42,6 @@ export default function Education() {
       <div className="section-container relative z-10">
         <SectionHeading
           label="Education"
-          title="Academic Journey"
         />
 
         <div className="max-w-4xl mx-auto flex flex-col" style={{ gap: "48px" }}>

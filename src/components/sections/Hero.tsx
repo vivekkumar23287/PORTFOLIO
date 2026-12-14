@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
-import { ArrowDown, Mail, Sparkles } from "lucide-react";
+import { ArrowDown, FileText, Mail, Sparkles } from "lucide-react";
 
 const roles = [
   "Full Stack Developer",
@@ -428,6 +428,32 @@ export default function Hero({ onHireMe }: { onHireMe: () => void }) {
               <ArrowDown size={16} className="group-hover:text-white transition-colors duration-300" style={{ color: "#10b981" }} />
             </span>
           </motion.button>
+
+          <motion.a
+            href="https://drive.google.com/file/d/1R-089VZf-efRSluhWf0yoXsDAe8G_cBP/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hero-cta group relative inline-flex items-center justify-center overflow-hidden rounded-full w-full sm:w-[180px] h-[52px] shadow-xl"
+            style={{
+              background: "var(--glass-bg)",
+              border: "1px solid var(--border)",
+              backdropFilter: "blur(20px)",
+            }}
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+          >
+            <span
+              className="absolute inset-0 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out"
+              style={{ background: "var(--gradient-accent)" }}
+            />
+            <span
+              className="relative z-10 flex items-center justify-center gap-2.5 text-[13px] font-bold uppercase tracking-widest group-hover:text-white transition-colors duration-300"
+              style={{ color: "var(--text-primary)" }}
+            >
+              <FileText size={16} className="group-hover:text-white transition-colors duration-300" style={{ color: "#10b981" }} />
+              Resume
+            </span>
+          </motion.a>
         </div>
       </div>
 
