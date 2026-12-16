@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
 import { useTheme } from "./ThemeProvider";
 import { Sun, Moon, Menu, X } from "lucide-react";
 
@@ -72,22 +71,7 @@ export default function Navbar() {
       >
         <div className="w-full px-6 md:px-12 lg:px-20 flex items-center justify-between"  style={{ maxWidth: "1400px", margin: "0 auto" }}>
 
-          <motion.a
-            href="#home"
-            onClick={(e) => { e.preventDefault(); scrollTo("#home"); }}
-            className="relative z-10"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Image
-              src="/images/icon.png"
-              alt="Vivek Kumar Logo"
-              width={40}
-              height={40}
-              className="rounded-lg"
-              priority
-            />
-          </motion.a>
+          <div className="w-10" aria-hidden="true" />
 
 
           <div className="hidden lg:flex items-center gap-4">
