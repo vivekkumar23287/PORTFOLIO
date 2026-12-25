@@ -29,15 +29,27 @@ export function SectionHeading({
       className={`mb-16 md:mb-20 w-full flex flex-col ${align === "center" ? "items-center text-center" : "items-start text-left"} ${className}`}
       style={style}
     >
-      <motion.span
-        initial={{ opacity: 0, y: 10 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.5 }}
-        className="inline-block font-semibold uppercase text-3xl md:text-4xl lg:text-5xl gradient-text"
-        style={{ letterSpacing: "0.25em", marginBottom: "24px" }}
-      >
-        {label}
-      </motion.span>
+      {title ? (
+        <motion.span
+          initial={{ opacity: 0, y: 10 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+          className="inline-block font-semibold uppercase text-3xl md:text-4xl lg:text-5xl gradient-text"
+          style={{ letterSpacing: "0.25em", marginBottom: "24px" }}
+        >
+          {label}
+        </motion.span>
+      ) : (
+        <motion.h2
+          initial={{ opacity: 0, y: 10 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+          className="inline-block font-semibold uppercase text-3xl md:text-4xl lg:text-5xl gradient-text"
+          style={{ letterSpacing: "0.25em", marginBottom: "24px" }}
+        >
+          {label}
+        </motion.h2>
+      )}
       {title && (
         <motion.h2
           initial={{ opacity: 0, y: 20 }}

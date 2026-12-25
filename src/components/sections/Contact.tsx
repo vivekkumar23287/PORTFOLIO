@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedinIn } from "react-icons/fa6";
+import { buttonVariants } from "../ui/button";
 
 const socialLinks = [
   {
@@ -149,12 +150,12 @@ export default function Contact() {
 
             <Reveal delay={0.15}>
               <div>
-                <h4
+                <h3
                   className="text-sm font-semibold mb-8 tracking-wider uppercase"
                   style={{ color: "var(--text-muted)" }}
                 >
                   Find me on
-                </h4>
+                </h3>
                 <div className="flex gap-4">
                   {socialLinks.map((social) => (
                     <motion.a
@@ -162,7 +163,8 @@ export default function Contact() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group relative w-11 h-11 rounded-xl flex items-center justify-center"
+                      aria-label={social.name}
+                      className="group relative w-11 h-11 rounded-lg flex items-center justify-center focus-visible:outline-2 focus-visible:outline-emerald-500 focus-visible:outline-offset-2"
                       style={{
                         background: "var(--bg-card)",
                         border: "1px solid var(--border)",
@@ -185,7 +187,7 @@ export default function Contact() {
                       />
 
                       <div
-                        className="absolute -top-9 left-1/2 -translate-x-1/2 text-[10px] font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
+                        className="absolute -top-9 left-1/2 -translate-x-1/2 text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
                         style={{
                           color: "var(--text-primary)",
                         }}
@@ -267,7 +269,10 @@ export default function Contact() {
               <motion.button
                 type="submit"
                 disabled={isSending}
-                className="w-full flex items-center justify-center gap-3 px-10 rounded-2xl text-white font-bold text-lg tracking-widest disabled:opacity-60 shadow-xl"
+                className={buttonVariants({
+                  variant: "primary",
+                  className: "w-full rounded-xl px-10 text-base tracking-widest shadow-xl",
+                })}
                 style={{
                   background: "var(--gradient-accent)",
                   paddingTop: "18px",

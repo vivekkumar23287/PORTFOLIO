@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView, useScroll, useTransform, useMotionTemplate } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
+import { motion, useInView, useScroll, useTransform, useMotionTemplate, useReducedMotion } from "framer-motion";
 import { SectionHeading } from "../ui/SectionHeading";
+import { buttonVariants } from "../ui/button";
 import { Briefcase, MapPin, Calendar, FileText, ExternalLink } from "lucide-react";
 
 interface ExperienceItem {
@@ -63,6 +64,17 @@ const experiences: ExperienceItem[] = [
 
 export default function Experience() {
   const targetRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  const useVerticalLayout = Boolean(shouldReduceMotion) || isMobile;
 
   const { scrollYProgress } = useScroll({
     target: targetRef,
@@ -74,6 +86,34 @@ export default function Experience() {
 
 
   const transform = useMotionTemplate`translateX(calc(${xPercent}% + ${xVw}vw))`;
+
+  if (useVerticalLayout) {
+    return (
+      <section
+        id="experience"
+        ref={targetRef}
+        className="relative overflow-hidden"
+        style={{
+          background: "var(--bg-primary)",
+          paddingTop: "60px",
+          paddingBottom: "80px",
+        }}
+      >
+        <div className="section-container relative z-10">
+          <SectionHeading
+            label="Experience"
+            title="Where I've Worked"
+          />
+
+          <div className="max-w-2xl mx-auto flex flex-col gap-6">
+            {experiences.map((exp, index) => (
+              <ExperienceCard key={index} experience={exp} />
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -112,6 +152,29 @@ export default function Experience() {
             ))}
           </motion.div>
         </div>
+
+        {/* Visual scroll progress indicator */}
+        <div className="w-full max-w-xs mx-auto px-6 shrink-0 flex flex-col items-center gap-2 z-10">
+          <span
+            className="text-xs font-medium uppercase tracking-widest"
+            style={{ color: "var(--text-muted)" }}
+          >
+            Scroll to explore
+          </span>
+          <div
+            className="w-full h-1 rounded-full overflow-hidden"
+            style={{ background: "var(--border)" }}
+          >
+            <motion.div
+              className="h-full rounded-full"
+              style={{
+                scaleX: scrollYProgress,
+                transformOrigin: "left",
+                background: "var(--gradient-accent)",
+              }}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -140,7 +203,7 @@ function ExperienceCard({
 
 
       <div
-        className="relative flex flex-col rounded-3xl group h-full flex-grow overflow-hidden exp-card-hover"
+        className="relative flex flex-col rounded-2xl group h-full flex-grow overflow-hidden exp-card-hover"
         style={{
           background: "var(--bg-card)",
           border: "1px solid var(--border)",
@@ -188,7 +251,7 @@ function ExperienceCard({
           {exp.description.map((desc, i) => (
             <li
               key={i}
-              className="text-[12px] sm:text-[14px] md:text-[15px] leading-snug sm:leading-normal"
+              className="text-xs sm:text-sm md:text-[15px] leading-snug sm:leading-normal"
               style={{ color: "var(--text-secondary)" }}
             >
               {desc}
@@ -224,7 +287,11 @@ function ExperienceCard({
                 href={exp.certificateLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-full text-sm font-bold transition-all duration-300 group/link"
+                className={buttonVariants({
+                  variant: "ghost",
+                  size: "sm",
+                  className: "gap-2.5 font-bold group/link",
+                })}
                 style={{
                   background: "var(--bg-primary)",
                   color: "var(--text-primary)",

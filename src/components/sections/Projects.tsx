@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
-import { motion, useInView, useMotionValue, useSpring, useScroll, useTransform } from "framer-motion";
+import { useRef, useState, useEffect, useCallback } from "react";
+import { motion, useInView, useMotionValue, useSpring, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { SectionHeading } from "../ui/SectionHeading";
-import { ExternalLink, Star, MousePointer2 } from "lucide-react";
+import { buttonVariants } from "../ui/button";
+import { ExternalLink, Star, Images, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import ProjectBeam from "./ProjectBeam";
 
@@ -107,7 +108,7 @@ export default function Projects() {
 
         <div className="flex flex-col items-center gap-8 sm:gap-12 mt-8 sm:mt-12 w-full">
           {projects.map((project, index) => (
-            <div key={index} className="w-[92vw] sm:w-[85vw] md:w-[420px] lg:w-[480px] xl:w-[500px] flex flex-col">
+            <div key={index} className="w-[92vw] sm:w-[85vw] md:w-[460px] lg:w-[520px] xl:w-[540px] flex flex-col">
               <FeaturedProjectCard project={project} index={index} />
             </div>
           ))}
@@ -122,6 +123,21 @@ function FeaturedProjectCard({ project, index }: { project: Project, index?: num
   const isInView = useInView(ref, { once: true, margin: "-40px" });
 
   const [isMobile, setIsMobile] = useState(false);
+  const [galleryOpen, setGalleryOpen] = useState(false);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  const openGallery = (initialIndex = 0) => {
+    setGalleryIndex(initialIndex);
+    setGalleryOpen(true);
+  };
+
+  const closeGallery = useCallback(() => {
+    setGalleryOpen(false);
+    setTimeout(() => {
+      triggerRef.current?.focus();
+    }, 0);
+  }, []);
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
@@ -196,7 +212,7 @@ function FeaturedProjectCard({ project, index }: { project: Project, index?: num
 
       {project.screenshots && !isMobile && (
         <motion.div
-          className="absolute left-0 right-0 top-1/2 w-full rounded-3xl z-0 overflow-hidden shadow-2xl"
+          className="absolute left-0 right-0 top-1/2 w-full rounded-2xl z-0 overflow-hidden shadow-2xl"
           style={{
             x: backCardX,
             y: "-50%",
@@ -206,7 +222,12 @@ function FeaturedProjectCard({ project, index }: { project: Project, index?: num
             transformOrigin: "bottom left",
           }}
         >
-          <ScreenshotGallery images={project.screenshots} />
+          <ScreenshotGallery
+            images={project.screenshots}
+            projectTitle={project.title}
+            onOpenGallery={openGallery}
+            triggerRef={triggerRef}
+          />
         </motion.div>
       )}
 
@@ -216,7 +237,7 @@ function FeaturedProjectCard({ project, index }: { project: Project, index?: num
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
         onMouseMove={handleMouseMove}
-        className="relative z-10 rounded-3xl group overflow-hidden flex flex-col h-full flex-grow shadow-xl"
+        className="relative z-10 rounded-2xl group overflow-hidden flex flex-col h-full flex-grow shadow-xl"
         style={{
           x: isMobile ? undefined : frontCardX,
           background: "var(--bg-card)",
@@ -311,7 +332,7 @@ function FeaturedProjectCard({ project, index }: { project: Project, index?: num
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="px-3 py-1 rounded-lg text-xs font-medium"
+                className="px-3 py-1 rounded-sm text-xs font-medium"
                 style={{
                   background: "var(--bg-secondary)",
                   color: "var(--text-secondary)",
@@ -325,16 +346,20 @@ function FeaturedProjectCard({ project, index }: { project: Project, index?: num
 
           <div className="h-3 sm:h-6" />
 
-          <div className="flex flex-wrap gap-2 sm:gap-3">
+          <div className="flex flex-wrap gap-2">
             {project.liveUrl && (
               <motion.a
                 href={project.liveUrl}
                 target="_blank"
-                rel="noopener"
-                className="flex items-center justify-center gap-2 rounded-full text-sm font-semibold text-white w-full sm:w-auto"
+                rel="noopener noreferrer"
+                className={buttonVariants({
+                  variant: "primary",
+                  size: "md",
+                  className: "w-full sm:w-auto whitespace-nowrap",
+                })}
                 style={{
                   background: "var(--gradient-accent)",
-                  padding: "10px 24px"
+                  padding: "10px 14px"
                 }}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.97 }}
@@ -346,11 +371,15 @@ function FeaturedProjectCard({ project, index }: { project: Project, index?: num
               <motion.a
                 href={project.adminUrl}
                 target="_blank"
-                rel="noopener"
-                className="flex items-center justify-center gap-2 rounded-full text-sm font-semibold text-white w-full sm:w-auto"
+                rel="noopener noreferrer"
+                className={buttonVariants({
+                  variant: "primary",
+                  size: "md",
+                  className: "w-full sm:w-auto whitespace-nowrap",
+                })}
                 style={{
                   background: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)",
-                  padding: "10px 24px"
+                  padding: "10px 14px"
                 }}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.97 }}
@@ -362,12 +391,16 @@ function FeaturedProjectCard({ project, index }: { project: Project, index?: num
               <motion.a
                 href={project.githubUrl}
                 target="_blank"
-                rel="noopener"
-                className="flex items-center justify-center gap-2 rounded-full text-sm font-semibold w-full sm:w-auto"
+                rel="noopener noreferrer"
+                className={buttonVariants({
+                  variant: "ghost",
+                  size: "md",
+                  className: "w-full sm:w-auto whitespace-nowrap",
+                })}
                 style={{
                   border: "1.5px solid var(--border-hover)",
                   color: "var(--text-primary)",
-                  padding: "10px 24px",
+                  padding: "10px 14px",
                   transition: "border-color 0.3s ease",
                 }}
                 whileHover={{ scale: 1.05, y: -2 }}
@@ -382,15 +415,52 @@ function FeaturedProjectCard({ project, index }: { project: Project, index?: num
                 <SiGithub style={{ fontSize: 16 }} /> Source Code
               </motion.a>
             )}
+            {project.screenshots && isMobile && (
+              <button
+                ref={triggerRef}
+                type="button"
+                onClick={() => openGallery(0)}
+                aria-label={`View gallery for ${project.title}`}
+                className={buttonVariants({
+                  variant: "secondary",
+                  size: "md",
+                  className: "w-full sm:w-auto whitespace-nowrap",
+                })}
+                style={{ padding: "10px 14px" }}
+              >
+                <Images size={16} style={{ color: "#10b981" }} /> View Gallery
+              </button>
+            )}
           </div>
         </div>
       </div>
     </motion.div>
+
+    {project.screenshots && (
+      <ProjectGalleryModal
+        isOpen={galleryOpen}
+        onClose={closeGallery}
+        images={project.screenshots}
+        projectTitle={project.title}
+        currentIndex={galleryIndex}
+        onChangeIndex={setGalleryIndex}
+      />
+    )}
     </div>
   );
 }
 
-function ScreenshotGallery({ images }: { images: string[] }) {
+function ScreenshotGallery({
+  images,
+  projectTitle,
+  onOpenGallery,
+  triggerRef,
+}: {
+  images: string[];
+  projectTitle: string;
+  onOpenGallery: (idx: number) => void;
+  triggerRef: React.RefObject<HTMLButtonElement | null>;
+}) {
 
   const [activeImg, setActiveImg] = useState(3);
 
@@ -404,7 +474,7 @@ function ScreenshotGallery({ images }: { images: string[] }) {
         <Image
           key={idx}
           src={src}
-          alt={`Screenshot preview ${idx + 1}`}
+          alt={`${projectTitle} screenshot ${idx + 1} of ${images.length}`}
           fill
           sizes="(max-width: 768px) 100vw, 500px"
           className="absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ease-in-out"
@@ -414,36 +484,174 @@ function ScreenshotGallery({ images }: { images: string[] }) {
       ))}
 
 
-      <div
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full z-20 pointer-events-none transition-all duration-500 flex items-center gap-2.5 shadow-2xl"
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => onOpenGallery(activeImg)}
+        aria-label={`View gallery for ${projectTitle}`}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full z-20 transition-all duration-300 flex items-center gap-2.5 shadow-2xl cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-400 focus-visible:outline-offset-2 hover:scale-105"
         style={{
-          background: "rgba(10, 10, 10, 0.75)",
+          background: "rgba(10, 10, 10, 0.85)",
           backdropFilter: "blur(12px)",
-          border: "1px solid rgba(255,255,255,0.1)",
-          opacity: activeImg === 3 ? 1 : 0,
-          transform: activeImg === 3 ? "translate(-50%, 0) scale(1)" : "translate(-50%, 10px) scale(0.95)"
+          border: "1px solid rgba(255,255,255,0.2)",
         }}
       >
-        <MousePointer2 size={14} style={{ color: "var(--accent)" }} />
-        <span className="text-[11px] tracking-[0.2em] uppercase font-bold text-white/90">Hover to Explore Gallery</span>
-      </div>
+        <Images size={14} style={{ color: "#10b981" }} />
+        <span className="text-xs tracking-[0.15em] uppercase font-bold text-white">View Gallery</span>
+      </button>
 
 
       <div className="absolute inset-0 flex z-10">
-        <div
-          className="flex-1 h-full cursor-crosshair border-r border-black/40"
-          onMouseEnter={() => setActiveImg(0)}
-        />
-        <div
-          className="flex-1 h-full cursor-crosshair border-r border-black/40"
-          onMouseEnter={() => setActiveImg(1)}
-        />
-        <div
-          className="flex-1 h-full cursor-crosshair"
-          onMouseEnter={() => setActiveImg(2)}
-        />
+        {[0, 1, 2].map((idx) => (
+          <button
+            key={idx}
+            type="button"
+            aria-label={`Preview ${projectTitle} screenshot ${idx + 1} of ${images.length}`}
+            className={`flex-1 h-full cursor-pointer bg-transparent focus-visible:outline-2 focus-visible:outline-emerald-400 focus-visible:outline-offset-[-2px] ${
+              idx < 2 ? "border-r border-black/40" : ""
+            }`}
+            onMouseEnter={() => setActiveImg(idx)}
+            onFocus={() => setActiveImg(idx)}
+            onClick={() => onOpenGallery(idx)}
+          />
+        ))}
       </div>
     </div>
+  );
+}
+
+function ProjectGalleryModal({
+  isOpen,
+  onClose,
+  images,
+  projectTitle,
+  currentIndex,
+  onChangeIndex,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  images: string[];
+  projectTitle: string;
+  currentIndex: number;
+  onChangeIndex: (index: number) => void;
+}) {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      } else if (e.key === "ArrowRight") {
+        onChangeIndex((currentIndex + 1) % images.length);
+      } else if (e.key === "ArrowLeft") {
+        onChangeIndex((currentIndex - 1 + images.length) % images.length);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, currentIndex, images.length, onClose, onChangeIndex]);
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${projectTitle} screenshot gallery`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-6"
+          style={{ background: "rgba(0, 0, 0, 0.82)", backdropFilter: "blur(16px)" }}
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ scale: 0.96, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.96, opacity: 0 }}
+            className="relative w-full max-w-4xl rounded-2xl overflow-hidden p-4 sm:p-6"
+            style={{
+              background: "var(--bg-card)",
+              border: "1px solid var(--border)",
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 mb-4">
+              <div>
+                <h3 className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>
+                  {projectTitle}
+                </h3>
+                <p className="text-xs" style={{ color: "var(--text-muted)" }}>
+                  Screenshot {currentIndex + 1} of {images.length}
+                </p>
+              </div>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={onClose}
+                aria-label="Close gallery"
+                className={buttonVariants({ variant: "icon", size: "icon" })}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div
+              className="relative w-full rounded-xl overflow-hidden mb-4"
+              style={{ aspectRatio: "16 / 9", background: "#0a0a0a" }}
+            >
+              <Image
+                src={images[currentIndex]}
+                alt={`${projectTitle} screenshot ${currentIndex + 1} of ${images.length}`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 896px"
+                className="object-contain"
+              />
+            </div>
+
+            <div className="flex items-center justify-between gap-4">
+              <button
+                type="button"
+                onClick={() => onChangeIndex((currentIndex - 1 + images.length) % images.length)}
+                aria-label="Previous screenshot"
+                className={buttonVariants({ variant: "secondary", size: "sm" })}
+              >
+                <ChevronLeft size={16} /> Previous
+              </button>
+
+              <div className="flex items-center gap-2">
+                {images.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => onChangeIndex(idx)}
+                    aria-label={`Select screenshot ${idx + 1}`}
+                    aria-current={idx === currentIndex ? "true" : undefined}
+                    className="w-2.5 h-2.5 rounded-full transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-500"
+                    style={{
+                      background: idx === currentIndex ? "#10b981" : "var(--border-hover)",
+                    }}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onChangeIndex((currentIndex + 1) % images.length)}
+                aria-label="Next screenshot"
+                className={buttonVariants({ variant: "secondary", size: "sm" })}
+              >
+                Next <ChevronRight size={16} />
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 

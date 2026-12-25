@@ -45,12 +45,12 @@ export default function About() {
             <div className="relative group perspective-1000">
 
               <div
-                className="absolute -inset-4 rounded-[2rem] opacity-20 group-hover:opacity-40 transition-opacity duration-700 blur-2xl"
+                className="absolute -inset-4 rounded-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-700 blur-2xl"
                 style={{ background: "var(--accent)" }}
               />
 
-              <motion.div
-                className="relative w-full aspect-[4/5] max-w-[280px] sm:max-w-md mx-auto rounded-3xl overflow-hidden shadow-2xl"
+              <div
+                className="relative w-full aspect-[4/5] max-w-[280px] sm:max-w-md mx-auto rounded-2xl overflow-hidden shadow-2xl"
                 style={{
                   background: "var(--bg-card)",
                   border: "1px solid var(--border)",
@@ -70,56 +70,40 @@ export default function About() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#09090b]/40 via-transparent to-transparent opacity-40 group-hover:opacity-20 transition-opacity duration-500" />
 
 
-              </motion.div>
+              </div>
             </div>
           </Reveal>
 
           {/* Right — Content */}
           <div>
-            <Reveal delay={0.1}>
-              <p
-                className="text-base leading-relaxed mb-6"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                My name is <strong style={{ color: "var(--text-primary)" }}>Vivek Kumar</strong>, and I am currently pursuing a B.Tech in Computer Science Engineering with a specialization in Artificial Intelligence from GITA Autonomous College. I am passionate about technology and web development, and I enjoy building practical and user-friendly applications.
-              </p>
-            </Reveal>
+            <div className="flex flex-col gap-5 max-w-[65ch]" style={{ marginBottom: "32px" }}>
+              <Reveal delay={0.1}>
+                <p
+                  className="text-base leading-relaxed"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  My name is <strong style={{ color: "var(--text-primary)" }}>Vivek Kumar</strong>, and I am currently pursuing a B.Tech in Computer Science Engineering with a specialization in Artificial Intelligence from GITA Autonomous College, maintaining a 7.1 CGPA. After completing my 10th (61%) and 12th (52%) from Netaji Subhash Public School, I have focused on continuous learning and building practical, user-friendly web applications.
+                </p>
+              </Reveal>
 
-            <Reveal delay={0.15}>
-              <p
-                className="text-base leading-relaxed mb-6"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                I completed my 10th and 12th from Netaji Subhash Public School. I scored 61% in 10th and 52% in 12th. I believe that marks are not the only measure of a person&apos;s abilities, and I focus more on continuous learning and improving my practical skills. Currently, I maintain a CGPA of 7.1 in my engineering course.
-              </p>
-            </Reveal>
+              <Reveal delay={0.18}>
+                <p
+                  className="text-base leading-relaxed"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  I have strong skills in HTML, CSS, Tailwind CSS, Bootstrap, JavaScript, and React.js, and I have built projects including a personal portfolio website, an expense tracker application, and a chatbot-based ticketing system.
+                </p>
+              </Reveal>
 
-            <Reveal delay={0.2}>
-              <p
-                className="text-base leading-relaxed mb-6"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                I have good knowledge of HTML, CSS, Tailwind CSS, Bootstrap, JavaScript, and React.js. I have developed projects such as a personal portfolio website, an expense tracker application, and a chatbot-based ticketing system.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.25}>
-              <p
-                className="text-base leading-relaxed mb-6"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                Currently, I am working on a stock market project that uses APIs to display live NSE stock prices and analyze market trends in real time. This project has improved my skills in API integration and logic building.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.3}>
-              <p
-                className="text-base leading-relaxed mb-10"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                I am also familiar with tools like VS Code, Git, GitHub, Windows, and Linux. My goal is to become a skilled software developer and continue learning new technologies.
-              </p>
-            </Reveal>
+              <Reveal delay={0.26}>
+                <p
+                  className="text-base leading-relaxed"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  Currently, I am working on a stock market project that uses APIs to display live NSE stock prices and analyze market trends in real time, strengthening my API integration and logic-building skills. Alongside this, I use tools like VS Code, Git, GitHub, Windows, and Linux as I work toward becoming a skilled software developer.
+                </p>
+              </Reveal>
+            </div>
 
 
             <div className="flex flex-wrap gap-3 sm:gap-5 mt-4 sm:mt-6">

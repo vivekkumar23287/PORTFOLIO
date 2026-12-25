@@ -12,7 +12,7 @@ interface HireMeModalProps {
 const contactOptions = [
   {
     label: "Email",
-    description: "Send me an email directly",
+    description: "Let's talk over email",
     icon: Mail,
     color: "#ea4335",
     hoverBg: "rgba(234, 67, 53, 0.05)",
@@ -27,7 +27,7 @@ const contactOptions = [
   },
   {
     label: "WhatsApp",
-    description: "Chat with me on WhatsApp",
+    description: "Let's chat on WhatsApp",
     icon: MessageCircle,
     color: "#25d366",
     hoverBg: "rgba(37, 211, 102, 0.05)",
@@ -38,7 +38,7 @@ const contactOptions = [
   },
   {
     label: "LinkedIn",
-    description: "Connect on LinkedIn",
+    description: "Let's connect on LinkedIn",
     icon: FaLinkedinIn,
     color: "#0077b5",
     hoverBg: "rgba(0, 119, 181, 0.05)",
@@ -132,12 +132,12 @@ export default function HireMeModal({ isOpen, onClose }: HireMeModalProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15 }}
               >
-                My inbox is always open. Whether you have a question or just want to say hi, I&apos;ll try my best to get back to you!
+                Open to new opportunities, exciting projects, and meaningful collaborations. Let&apos;s connect and build something great together.
               </motion.p>
             </div>
 
 
-            <div style={{ padding: "0 40px 40px 40px" }} className="space-y-4">
+            <div style={{ padding: "0 40px 40px 40px" }} className="flex flex-col gap-3">
               {contactOptions.map((option, i) => (
                 <motion.button
                   key={option.label}

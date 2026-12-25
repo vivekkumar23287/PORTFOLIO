@@ -136,12 +136,14 @@ export default function Skills() {
             >
               Technologies I Work With
             </h3>
-            <div className="flex flex-wrap justify-center gap-4" style={{ paddingTop: '60px' }}>
+            <div className="flex flex-wrap justify-center gap-4 max-w-[580px] mx-auto" style={{ paddingTop: '60px' }}>
               {skillGroups.flatMap(group => group.skills).map(
                 (skill) => (
-                  <motion.div
+                  <motion.button
                     key={skill.name}
-                    className="group relative w-14 h-14 rounded-xl flex items-center justify-center"
+                    type="button"
+                    aria-label={skill.name}
+                    className="group relative w-14 h-14 rounded-lg flex items-center justify-center focus-visible:outline-2 focus-visible:outline-emerald-500 focus-visible:outline-offset-2"
                     style={{
                       background: "var(--bg-card)",
                       border: "1px solid var(--border)",
@@ -166,19 +168,22 @@ export default function Skills() {
                       damping: 15,
                     }}
                   >
-                    <skill.icon
-                      style={{ fontSize: 24, color: "var(--text-secondary)" }}
-                    />
+                    <span aria-hidden="true" className="flex items-center justify-center">
+                      <skill.icon
+                        style={{ fontSize: 24, color: "var(--text-secondary)" }}
+                      />
+                    </span>
 
                     <div
-                      className="absolute -top-10 left-1/2 -translate-x-1/2 text-[11px] font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
+                      role="tooltip"
+                      className="absolute -top-10 left-1/2 -translate-x-1/2 text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-focus:opacity-100 transition-opacity duration-200 pointer-events-none"
                       style={{
                         color: "var(--text-primary)",
                       }}
                     >
                       {skill.name}
                     </div>
-                  </motion.div>
+                  </motion.button>
                 )
               )}
             </div>

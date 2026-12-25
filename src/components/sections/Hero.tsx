@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
-import { ArrowDown, FileText, Mail, Sparkles } from "lucide-react";
+import { ArrowDown, Download, Mail, Sparkles } from "lucide-react";
+import { buttonVariants } from "../ui/button";
 
 const roles = [
   "Full Stack Developer",
@@ -127,15 +128,6 @@ export default function Hero({ onHireMe }: { onHireMe: () => void }) {
           "-=0.4"
         )
         .from(
-          ".hero-scroll-indicator",
-          {
-            opacity: 0,
-            y: -10,
-            duration: 0.6,
-          },
-          "-=0.2"
-        )
-        .from(
           ".hero-floating-element",
           {
             scale: 0,
@@ -144,7 +136,7 @@ export default function Hero({ onHireMe }: { onHireMe: () => void }) {
             stagger: 0.15,
             ease: "back.out(1.7)",
           },
-          "-=0.8"
+          "-=0.4"
         );
     }, heroRef);
 
@@ -386,8 +378,10 @@ export default function Hero({ onHireMe }: { onHireMe: () => void }) {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6" style={{ marginTop: "48px" }}>
 
           <motion.button
+            type="button"
             onClick={onHireMe}
-            className="hero-cta group relative inline-flex overflow-hidden rounded-full p-[2px] w-full sm:w-[180px] h-[52px] shadow-2xl"
+            className="hero-cta group relative inline-flex overflow-hidden rounded-full p-[2px] w-full sm:w-[180px] h-[52px] shadow-2xl focus-visible:outline-2 focus-visible:outline-emerald-500 focus-visible:outline-offset-2 cursor-pointer"
+            style={{ boxShadow: "0 10px 30px -5px rgba(16, 185, 129, 0.35)" }}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
           >
@@ -396,23 +390,23 @@ export default function Hero({ onHireMe }: { onHireMe: () => void }) {
               style={{ background: "conic-gradient(from 90deg at 50% 50%, var(--bg-primary) 0%, #10b981 50%, var(--bg-primary) 100%)" }}
             />
             <span
-              className="inline-flex h-full w-full items-center justify-center rounded-full text-[13px] font-bold uppercase tracking-widest gap-2.5 transition-colors duration-300 relative z-10"
-              style={{ background: "var(--bg-card)", color: "var(--text-primary)" }}
+              className="inline-flex h-full w-full items-center justify-center rounded-full text-xs font-bold uppercase tracking-widest gap-2.5 transition-colors duration-300 relative z-10 text-white"
+              style={{ background: "var(--gradient-accent)" }}
             >
-              <Mail size={16} style={{ color: "#10b981" }} className="group-hover:scale-110 transition-transform duration-300" />
+              <Mail size={16} className="text-white group-hover:scale-110 transition-transform duration-300" />
               Hire Me
             </span>
           </motion.button>
 
 
           <motion.button
+            type="button"
             onClick={scrollToProjects}
-            className="hero-cta group relative inline-flex items-center justify-center overflow-hidden rounded-full w-full sm:w-[180px] h-[52px] shadow-xl"
-            style={{
-              background: "var(--glass-bg)",
-              border: "1px solid var(--border)",
-              backdropFilter: "blur(20px)",
-            }}
+            className={buttonVariants({
+              variant: "secondary",
+              size: "lg",
+              className: "hero-cta group relative overflow-hidden w-full sm:w-[180px] shadow-xl",
+            })}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
           >
@@ -421,7 +415,7 @@ export default function Hero({ onHireMe }: { onHireMe: () => void }) {
               style={{ background: "var(--gradient-accent)" }}
             />
             <span
-              className="relative z-10 flex items-center justify-center gap-2.5 text-[13px] font-bold uppercase tracking-widest group-hover:text-white transition-colors duration-300"
+              className="relative z-10 flex items-center justify-center gap-2.5 text-xs font-bold uppercase tracking-widest group-hover:text-white transition-colors duration-300"
               style={{ color: "var(--text-primary)" }}
             >
               View Projects
@@ -430,27 +424,26 @@ export default function Hero({ onHireMe }: { onHireMe: () => void }) {
           </motion.button>
 
           <motion.a
-            href="https://drive.google.com/file/d/1R-089VZf-efRSluhWf0yoXsDAe8G_cBP/view?usp=sharing"
+            href="https://drive.google.com/file/d/1ybFkvfyWWMMrhesoeU_iX1SFdaXuHCTU/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
-            className="hero-cta group relative inline-flex items-center justify-center overflow-hidden rounded-full w-full sm:w-[180px] h-[52px] shadow-xl"
-            style={{
-              background: "var(--glass-bg)",
-              border: "1px solid var(--border)",
-              backdropFilter: "blur(20px)",
-            }}
+            className={buttonVariants({
+              variant: "ghost",
+              size: "lg",
+              className: "hero-cta group relative overflow-hidden w-full sm:w-[180px]",
+            })}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
           >
             <span
               className="absolute inset-0 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out"
-              style={{ background: "var(--gradient-accent)" }}
+              style={{ background: "var(--bg-secondary)" }}
             />
             <span
-              className="relative z-10 flex items-center justify-center gap-2.5 text-[13px] font-bold uppercase tracking-widest group-hover:text-white transition-colors duration-300"
-              style={{ color: "var(--text-primary)" }}
+              className="relative z-10 flex items-center justify-center gap-2.5 text-xs font-bold uppercase tracking-widest transition-colors duration-300"
+              style={{ color: "var(--text-secondary)" }}
             >
-              <FileText size={16} className="group-hover:text-white transition-colors duration-300" style={{ color: "#10b981" }} />
+              <Download size={16} className="transition-colors duration-300 group-hover:text-[#10b981]" />
               Resume
             </span>
           </motion.a>
@@ -458,30 +451,6 @@ export default function Hero({ onHireMe }: { onHireMe: () => void }) {
       </div>
 
 
-      <div className="hero-scroll-indicator absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
-        <span
-          className="text-[9px] font-medium tracking-[0.4em] uppercase mb-4 opacity-50 hover:opacity-100 transition-opacity duration-300"
-          style={{ color: "var(--text-primary)" }}
-        >
-          Scroll
-        </span>
-
-        {/* The Track */}
-        <div
-          className="relative w-[1px] h-[24px] overflow-hidden"
-          style={{ background: "var(--border-hover)" }}
-        >
-          {/* The dropping line */}
-          <motion.div
-            className="absolute top-0 w-full h-[80%]"
-            style={{
-              background: "linear-gradient(to bottom, transparent, var(--accent), transparent)",
-            }}
-            animate={{ y: ["-100%", "200%"] }}
-            transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
-          />
-        </div>
-      </div>
     </section>
   );
 }

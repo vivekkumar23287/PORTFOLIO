@@ -102,7 +102,7 @@ function InterestCard({
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
       whileHover={{ y: -6 }}
-      className="group relative rounded-2xl text-center shadow-md cursor-pointer"
+      className="group relative rounded-xl text-center shadow-md cursor-pointer"
       style={{
         background: "var(--bg-card)",
         border: "1px solid var(--border)",
@@ -129,12 +129,12 @@ function InterestCard({
           <interest.icon size={26} style={{ color: "white" }} />
         </motion.div>
 
-        <h4
+        <h3
           className="text-sm font-bold mb-1.5"
           style={{ color: "var(--text-primary)" }}
         >
           {interest.name}
-        </h4>
+        </h3>
         <p
           className="text-xs leading-relaxed hidden sm:block"
           style={{ color: "var(--text-muted)" }}

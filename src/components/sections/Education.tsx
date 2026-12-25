@@ -84,7 +84,7 @@ function EducationCard({
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
       whileHover={{ y: -4 }}
-      className="group relative rounded-3xl shadow-lg cursor-pointer"
+      className="group relative rounded-2xl shadow-lg cursor-pointer"
       style={{
         background: "var(--bg-card)",
         border: "1px solid var(--border)",
@@ -101,8 +101,7 @@ function EducationCard({
       }}
     >
       <div className="relative">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
-          <div className="flex gap-4">
+        <div className="flex gap-4 items-start">
             {/* Icon */}
             <div
               className="w-12 h-12 rounded-full flex items-center justify-center shrink-0"
@@ -125,7 +124,7 @@ function EducationCard({
               >
                 {edu.institution}
               </p>
-              <div className="flex items-center gap-3 flex-wrap">
+              <div className="flex items-center gap-x-4 gap-y-1.5 flex-wrap">
                 <span
                   className="flex items-center gap-1 text-xs"
                   style={{ color: "var(--text-muted)" }}
@@ -140,25 +139,19 @@ function EducationCard({
                   <Calendar size={12} />
                   {edu.period}
                 </span>
+                {edu.grade && (
+                  <div className="flex items-center gap-1.5">
+                    <Award size={14} style={{ color: "#10b981" }} />
+                    <span
+                      className="text-sm font-semibold uppercase tracking-wider"
+                      style={{ color: "#10b981" }}
+                    >
+                      {edu.grade}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
-          </div>
-
-          {edu.grade && (
-            <div
-              className="flex flex-col items-end shrink-0"
-            >
-              <div className="flex items-center gap-2 mb-2">
-                <Award size={14} style={{ color: "#10b981" }} />
-                <h4
-                  className="text-sm font-semibold uppercase tracking-wider"
-                  style={{ color: "#10b981" }}
-                >
-                  {edu.grade}
-                </h4>
-              </div>
-            </div>
-          )}
         </div>
 
 

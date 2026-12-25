@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
+import { buttonVariants } from "./ui/button";
 import { Sun, Moon, Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -98,12 +99,9 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
 
             <motion.button
+              type="button"
               onClick={toggleTheme}
-              className="relative w-10 h-10 rounded-full flex items-center justify-center"
-              style={{
-                background: "var(--bg-secondary)",
-                border: "1px solid var(--border)",
-              }}
+              className={buttonVariants({ variant: "icon", size: "icon", className: "relative" })}
               whileHover={{ scale: 1.1, rotate: 15 }}
               whileTap={{ scale: 0.9 }}
               aria-label="Toggle theme"
@@ -135,12 +133,9 @@ export default function Navbar() {
 
             {/* Mobile menu toggle */}
             <motion.button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center"
-              style={{
-                background: "var(--bg-secondary)",
-                border: "1px solid var(--border)",
-              }}
+              className={buttonVariants({ variant: "icon", size: "icon", className: "lg:hidden" })}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               aria-label="Toggle menu"
